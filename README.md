@@ -115,9 +115,12 @@ For example, using `pip-audit` via `pre-commit` to audit a requirements file:
     hooks:
       -   id: pip-audit
           args: ["-r", "requirements.txt"]
-          # Run the audit only when a dependency input changes.
-          # Adapt this pattern to the files passed to pip-audit in your project.
-          files: '(^|/)(requirements[^/]*\\.txt|requirements/.*\\.txt|pyproject\\.toml|setup\\.(cfg|py))  # Leave pip-audit to only run locally and not in CI
+          # Run only when a dependency input changes. Adapt this pattern
+          # to match the files that your project's audit command reads.
+          files: '(^|/)(requirements[^/]*[.]txt|requirements/.*[.]txt|pyproject[.]toml|setup[.]py)$'
+
+ci:
+  # Leave pip-audit to only run locally and not in CI
   # pre-commit.ci does not allow network calls
   skip: [pip-audit]
 ```
